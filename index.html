@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        /* --- CSS STYLES --- */
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Varela+Round&display=swap');
+
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ff8fa3;
+            --bg-color: #fff0f3;
+            --text-color: #590d22;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Varela Round', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#ffccd5 1px, transparent 1px);
+            background-size: 20px 20px;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            user-select: none;
+            cursor: pointer;
+        }
+
+        /* Card Container */
+        .container {
+            background: rgba(255, 255, 255, 0.95); /* Increased opacity for better contrast */
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+            position: relative;
+            z-index: 10;
+            cursor: default;
+            
+            /* Flexbox ensures vertical stacking order is respected */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin: 0 0 20px 0; /* Remove top margin, keep bottom */
+            line-height: 1.2;
+            width: 100%; /* Ensure text centers properly */
+        }
+
+        /* --- UPDATED IMAGE STYLES --- */
+        .gif-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px; /* Space between image and text */
+        }
+
+        .gif-container img {
+            width: 100%;
+            max-width: 280px; /* Slightly larger for visibility */
+            height: auto;
+            max-height: 250px; /* Prevent it from being too tall on mobile */
+            border-radius: 15px;
+            object-fit: contain; /* Ensures image isn't cropped */
+            
+            /* Visual enhancements */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Soft shadow for clarity */
+            animation: fadeIn 0.8s ease-out; /* Smooth entry */
+        }
+
+        /* Buttons Area */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Varela Round', sans-serif;
+            white-space: nowrap; /* Prevents text breaking weirdly */
+        }
+
+        #yes-btn {
+            background-color: #2dc653;
+            color: white;
+            box-shadow: 0 4px 15px rgba(45, 198, 83, 0.4);
+            z-index: 2;
+        }
+
+        #no-btn {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        /* Hidden Success Message */
+        #success-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Toast Popup Styles */
+        .toast {
+            position: absolute;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            color: var(--primary-color);
+            font-weight: bold;
+            pointer-events: none;
+            animation: floatUp 2s forwards;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.2rem;
+            z-index: 100;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            20% { transform: translateY(-20px) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(1); opacity: 0; }
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px) rotate(-5deg); }
+            50% { transform: translateX(10px) rotate(5deg); }
+            75% { transform: translateX(-10px) rotate(-5deg); }
+            100% { transform: translateX(0); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 30px 20px; }
+            .gif-container img { max-width: 220px; } /* Slightly smaller on phones */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-card">
+        
+        <div id="question-container" style="width: 100%;">
+            <div class="gif-container">
+                <img src="valenimg/catrequest.jpg" alt="Cute Bear Asking">
+            </div>
+            
+            <h1>Will you be my Valentine? 💖</h1>
+            
+            <div class="btn-group">
+                <button id="yes-btn">Yes</button>
+                <button id="no-btn">No</button>
+            </div>
+        </div>
+
+        <div id="success-container">
+            <div class="gif-container">
+                <img src="valenimg/yaaa.jpg" alt="Bears Kissing">
+            </div>
+            <h1>YAYYY!! 😭💖<br>I knew it!!</h1>
+            <p style="font-size: 1.2rem; color: #590d22;">Best decision ever! 🥰</p>
+        </div>
+
+    </div>
+
+    <script>
+        /* --- JAVASCRIPT LOGIC (UNCHANGED) --- */
+
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const questionContainer = document.getElementById('question-container');
+        const successContainer = document.getElementById('success-container');
+        const mainCard = document.getElementById('main-card');
+
+        let noClickCount = 0;
+        let yesFontSize = 1.2;
+
+        const noTexts = [
+            "No", "Are you sure?", "Really sure?", "Please 😭", 
+            "Don't do this to me 💔", "I'm gonna cry 🥺", 
+            "Just one chance! 🙏", "You're breaking my heart!", 
+            "I will be very sad...", "Ok, I'll stop asking...", 
+            "Just kidding, say YES! ❤️"
+        ];
+
+        const loveMessages = [
+            "I love you ❤️", "Te amo 💕", "Je t'aime 💖", "Ich liebe dich 💘", 
+            "愛してる 💞", "사랑해 💓", "Ma timilai maya garchu ❤️", 
+            "Wo ai ni 💗", "Ti amo 💝", "Mahal kita 💓"
+        ];
+
+        noBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            noClickCount++;
+            const textIndex = Math.min(noClickCount, noTexts.length - 1);
+            noBtn.textContent = noTexts[textIndex];
+            yesFontSize += 0.5;
+            yesBtn.style.fontSize = `${yesFontSize}rem`;
+            noBtn.classList.add('shake');
+            setTimeout(() => { noBtn.classList.remove('shake'); }, 500);
+        });
+
+        yesBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            questionContainer.style.display = 'none';
+            successContainer.style.display = 'flex'; // Changed to flex to keep layout alignment
+            yesBtn.style.fontSize = '1.2rem'; 
+            launchConfetti();
+        });
+
+        mainCard.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+
+        document.body.addEventListener('click', (e) => {
+            const randomMsg = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+            const toast = document.createElement('div');
+            toast.classList.add('toast');
+            toast.textContent = randomMsg;
+            toast.style.left = `${e.clientX}px`;
+            toast.style.top = `${e.clientY}px`;
+            document.body.appendChild(toast);
+            setTimeout(() => { toast.remove(); }, 2000);
+        });
+
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.bottom = '-20px';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animation = `floatUp ${Math.random() * 3 + 2}s linear`;
+            heart.style.opacity = '0.5';
+            heart.style.zIndex = '-1';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        setInterval(createFloatingHeart, 1000);
+    </script>
+</body>
+</html>
